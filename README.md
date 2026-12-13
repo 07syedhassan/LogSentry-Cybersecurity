@@ -78,3 +78,25 @@ Hassan Mustafa Syed
 
 SkillMe Cybersecurity Internship
 Week 1 Project
+
+## Week 2: Detecting Repeated Failed Logins
+
+### New Features
+- Failed login counting per IP address.
+- Failed login counting per username.
+- Top 5 failed login IP addresses.
+- Sliding time-window detection.
+- Brute-force detection (5 failures within 2 minutes).
+- Configurable threshold and time window.
+- Automated testing using pytest.
+
+### How to Run
+
+python detector.py
+
+### Run Tests
+
+python -m pytest -v
+
+### Internship
+SkillMe Remote Cybersecurity Internship – Week 2
