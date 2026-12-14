@@ -1,0 +1,2 @@
+time,ip,user,count,rule_name
+Dec 14 10:16:25,192.168.1.50,admin,5,BRUTE_FORCE_DETECTED

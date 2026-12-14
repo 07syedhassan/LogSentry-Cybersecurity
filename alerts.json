@@ -1,0 +1,9 @@
+[
+    {
+        "time": "Dec 14 10:16:25",
+        "ip": "192.168.1.50",
+        "user": "admin",
+        "count": 5,
+        "rule_name": "BRUTE_FORCE_DETECTED"
+    }
+]

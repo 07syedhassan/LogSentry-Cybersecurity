@@ -1,102 +1,88 @@
 
 # LogSentry - Authentication Log Analyzer
 
-## Project Overview
-LogSentry is a beginner-level cybersecurity project developed
-during Week 1 of my SkillMe Cybersecurity Internship.
+## Overview
 
-It is a Python-based tool that reads authentication log files,
-extracts important login information, and generates a summary.
+LogSentry is a Python-based cybersecurity project
+that analyzes authentication logs and detects
+suspicious login activity.
 
-## Features
-- Reads authentication logs line by line.
-- Uses Regular Expressions to extract log information.
-- Extracts timestamps, usernames, IP addresses and login results.
-- Stores parsed records as Python dictionaries.
-- Counts successful and failed login attempts.
-- Detects and skips malformed log entries.
-- Accepts a log file path through command-line arguments.
+## Week 3 Features
 
-## Technologies Used
-- Python 3
-- Regular Expressions (re)
-- Dictionaries and Lists
-- File Handling
+- Linux SSH authentication log parsing
+- CSV authentication log parsing
+- Multiple log format support
+- Brute-force attack detection
+- Configurable detection threshold
+- Time-window-based detection
+- Malformed input handling
+- Missing and empty file handling
+- CSV alert report generation
+- JSON alert report generation
+- Terminal security summaries
+
+## Technologies
+
+- Python
+- Regular Expressions
+- CSV
+- JSON
 - Argparse
+- Pytest
+- Datetime
 
 ## Project Structure
 
+```text
 Login_Log_Analyzer/
-- sample_auth.log
-- logsentry.py
-- README.md
-- requirements.txt
+├── logsentry.py
+├── detector.py
+├── linux_parser.py
+├── report_generator.py
+├── test_detector.py
+├── test_linux_parser.py
+├── test_reports.py
+├── sample_auth.log
+├── sample_auth.csv
+├── sample_auth_linux.log
+├── alerts.csv
+├── alerts.json
+├── requirements.txt
+└── README.md
+```
 
 ## How to Run
 
-1. Install Python 3.
-2. Open the project folder in VS Code.
-3. Open the terminal.
-4. Run:
+### Original text format
 
-python logsentry.py
+python logsentry.py sample_auth.log --format text
 
-To provide a different log file:
+### CSV format
 
-python logsentry.py another_file.log
+python logsentry.py sample_auth.csv --format csv
 
-## Sample Output
-The program displays:
-- Total lines read
-- Valid records parsed
-- Successful login attempts
-- Failed login attempts
-- Malformed lines skipped
+### Linux authentication format
 
-## Ethical and Legal Statement
+python logsentry.py sample_auth_linux.log --format linux
 
-This project uses only generated sample authentication logs.
+## Detection Rule
 
-I will only analyze logs from systems that I own
-or have explicit permission to access.
+Threshold: 5 failed attempts
 
-Scanning, accessing or attacking systems without
-authorization is unethical and may be illegal.
+Time Window: 2 minutes
 
-## Learning Outcomes
+Rule Name: BRUTE_FORCE_DETECTED
 
-Through this project, I learned:
-- Authentication log analysis
-- Python file handling
-- Regular expression parsing
-- Data extraction and structuring
-- Basic security log analysis
-- Error handling
+## Generated Reports
 
-## Author
-Hassan Mustafa Syed
+- alerts.csv
+- alerts.json
 
-SkillMe Cybersecurity Internship
-Week 1 Project
-
-## Week 2: Detecting Repeated Failed Logins
-
-### New Features
-- Failed login counting per IP address.
-- Failed login counting per username.
-- Top 5 failed login IP addresses.
-- Sliding time-window detection.
-- Brute-force detection (5 failures within 2 minutes).
-- Configurable threshold and time window.
-- Automated testing using pytest.
-
-### How to Run
-
-python detector.py
-
-### Run Tests
+## Run Automated Tests
 
 python -m pytest -v
 
-### Internship
-SkillMe Remote Cybersecurity Internship – Week 2
+## Disclaimer
+
+This project uses synthetic authentication
+logs for educational and testing purposes.
